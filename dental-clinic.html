@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDIC DENTAL — Современная стоматологическая клиника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFBF9;
+      --white: #FFFFFF;
+      --emerald: #0F3D34;
+      --emerald-light: #19594C;
+      --sage: #E7F0ED;
+      --sand: #C9A679;
+      --ink: #17201E;
+      --muted: #5C6B66;
+      --border: #E2EAE6;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+    }
+    h1, h2, .serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 251, 249, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.8px; color: var(--emerald); }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sand); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--emerald); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      cursor: pointer; border: none; transition: .2s ease;
+    }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-light); transform: translateY(-1px); }
+    .btn-soft { background: var(--sage); color: var(--emerald); }
+    .btn-soft:hover { background: #D7E7E2; }
+
+    /* Hero */
+    .hero { padding: 56px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px; background: var(--sage);
+      color: var(--emerald); font-size: 12.5px; font-weight: 600; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(38px, 4.8vw, 58px); line-height: 1.1; margin-bottom: 20px; color: var(--emerald); }
+    .hero h1 em { font-style: italic; color: var(--sand); }
+    .hero p { font-size: 16.5px; color: var(--muted); margin-bottom: 28px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .trust-val { font-size: 24px; font-weight: 700; color: var(--emerald); }
+    .trust-lbl { font-size: 12px; color: var(--muted); }
+    .hero-media {
+      position: relative; border-radius: 26px; overflow: hidden; height: 500px;
+      background: linear-gradient(135deg, #d9e7e2, #f1ece4);
+      box-shadow: 0 24px 60px rgba(15, 61, 52, 0.12);
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .floating-card {
+      position: absolute; bottom: 20px; left: 20px; right: 20px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-title { font-size: clamp(30px, 4vw, 44px); color: var(--emerald); margin-bottom: 12px; }
+    .section-sub { color: var(--muted); max-width: 540px; margin-bottom: 36px; }
+
+    /* Tabs & Price table */
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 999px; background: var(--white);
+      border: 1px solid var(--border); color: var(--muted); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: .2s;
+    }
+    .tab-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .price-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .price-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 26px; border-bottom: 1px solid var(--border);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row:hover { background: #F6F9F8; }
+    .svc-name { font-weight: 600; font-size: 16px; }
+    .svc-desc { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .svc-right { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+    .svc-price { font-size: 18px; font-weight: 700; color: var(--emerald); }
+
+    /* Doctors */
+    .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .doc-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .2s;
+    }
+    .doc-card:hover { transform: translateY(-4px); }
+    .doc-avatar {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--sage);
+      color: var(--emerald); display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; margin-bottom: 18px;
+    }
+    .doc-role { font-size: 12.5px; color: var(--sand); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+    .doc-name { font-size: 20px; font-weight: 700; margin: 6px 0 8px; color: var(--emerald); }
+    .doc-bio { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    /* Tech strip */
+    .tech-banner {
+      background: var(--emerald); color: #fff; border-radius: 26px; padding: 48px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .tech-item h3 { font-family: 'Manrope', sans-serif; font-size: 18px; margin-bottom: 8px; color: var(--sand); }
+    .tech-item p { font-size: 13.5px; color: rgba(255,255,255,0.8); }
+
+    footer { border-top: 1px solid var(--border); padding: 44px 0; color: var(--muted); font-size: 14px; }
+    .footer-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 32, 28, 0.55); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 22px; max-width: 450px; width: 100%;
+      padding: 32px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+    .close-x { position: absolute; top: 16px; right: 18px; border: none; background: none; font-size: 24px; color: var(--muted); cursor: pointer; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 14px; font-family: inherit;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .doctors-grid, .tech-banner { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-media { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-dot"></span> NORDIC DENTAL</a>
+      <nav class="nav-links">
+        <a href="#prices">Услуги и цены</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#tech">Технологии</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn btn-primary" onclick="openBooking('Первичная консультация + КТ')">Записаться на приём</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">★ 4.9 на Яндекс Картах · Лечение без боли и страха</div>
+        <h1>Стоматология, в которой <em>спокойно</em></h1>
+        <p>Лечение под дентальным микроскопом Leica, цифровая 3D-диагностика и бережная эстетика улыбки. Фиксируем стоимость в плане лечения до начала процедур.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openBooking('Бесплатная диагностика и план лечения')">Записаться на диагностику</button>
+          <a href="#prices" class="btn btn-soft">Посмотреть прайс</a>
+        </div>
+        <div class="trust-row">
+          <div><div class="trust-val">12 лет</div><div class="trust-lbl">клинической практики</div></div>
+          <div><div class="trust-val">до 10 лет</div><div class="trust-lbl">гарантия на импланты</div></div>
+          <div><div class="trust-val">0%</div><div class="trust-lbl">рассрочка без переплат</div></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/dental-hero.jpg" alt="Интерьер стоматологической клиники Nordic Dental" />
+        <div class="floating-card">
+          <div>
+            <div style="font-weight:700; color:var(--emerald); font-size:15px;">Ближайшее окно сегодня</div>
+            <div style="font-size:13px; color:var(--muted);">16:30 · 18:00 · 19:30</div>
+          </div>
+          <button class="btn btn-primary" style="padding:10px 18px; font-size:13px;" onclick="openBooking('Запись на сегодня')">Выбрать время</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" style="padding-top: 24px;">
+    <div class="container">
+      <h2 class="section-title">Прозрачные цены</h2>
+      <p class="section-sub">Выберите направление — все цены включают анестезию, работу под оптикой и контрольный снимок.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="renderPrices('therapy', this)">Терапия</button>
+        <button class="tab-btn" onclick="renderPrices('hygiene', this)">Гигиена и отбеливание</button>
+        <button class="tab-btn" onclick="renderPrices('implants', this)">Имплантация</button>
+        <button class="tab-btn" onclick="renderPrices('ortho', this)">Элайнеры и брекеты</button>
+      </div>
+
+      <div class="price-card" id="priceList"></div>
+    </div>
+  </section>
+
+  <section id="doctors">
+    <div class="container">
+      <h2 class="section-title">Команда врачей</h2>
+      <p class="section-sub">Специалисты с опытом от 8 лет, которые регулярно проходят стажировки в Европе и работают по международным протоколам.</p>
+      <div class="doctors-grid">
+        <div class="doc-card">
+          <div>
+            <div class="doc-avatar">АС</div>
+            <div class="doc-role">Главный врач · Ортопед</div>
+            <div class="doc-name">Андрей Соколов</div>
+            <p class="doc-bio">Стаж 14 лет. Специализация: керамические виниры, тотальная реабилитация улыбки и цифровое планирование.</p>
+          </div>
+          <button class="btn btn-soft" onclick="openBooking('Приём: Андрей Соколов (ортопед)')">Записаться к врачу</button>
+        </div>
+        <div class="doc-card">
+          <div>
+            <div class="doc-avatar">ЕВ</div>
+            <div class="doc-role">Терапевт-эндодонтист</div>
+            <div class="doc-name">Елена Волкова</div>
+            <p class="doc-bio">Стаж 10 лет. Спасает сложные зубы под микроскопом Leica, безболезненное лечение кариеса и каналов.</p>
+          </div>
+          <button class="btn btn-soft" onclick="openBooking('Приём: Елена Волкова (терапевт)')">Записаться к врачу</button>
+        </div>
+        <div class="doc-card">
+          <div>
+            <div class="doc-avatar">ДМ</div>
+            <div class="doc-role">Хирург-имплантолог</div>
+            <div class="doc-name">Дмитрий Морозов</div>
+            <p class="doc-bio">Стаж 12 лет. Одномоментная имплантация Straumann и Nobel, атравматичное удаление зубов мудрости.</p>
+          </div>
+          <button class="btn btn-soft" onclick="openBooking('Приём: Дмитрий Морозов (имплантолог)')">Записаться к врачу</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech" style="padding-top: 10px;">
+    <div class="container">
+      <div class="tech-banner">
+        <div class="tech-item">
+          <h3>Микроскоп Leica</h3>
+          <p>Увеличение до 40× позволяет удалять только повреждённые ткани и сохранять зуб живым.</p>
+        </div>
+        <div class="tech-item">
+          <h3>3D-сканер вместо слепков</h3>
+          <p>Цифровой оттиск за 2 минуты без дискомфорта и рвотного рефлекса.</p>
+        </div>
+        <div class="tech-item">
+          <h3>Лечение во сне</h3>
+          <p>Мягкая седация под контролем анестезиолога для пациентов с дентофобией.</p>
+        </div>
+        <div class="tech-item">
+          <h3>Стерильность 100%</h3>
+          <p>Многоступенчатая обработка инструментов класса B с индивидуальной маркировкой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="container footer-flex">
+      <div>
+        <div class="brand"><span class="brand-dot"></span> NORDIC DENTAL</div>
+        <p style="margin-top:8px;">Москва, ул. Большая Никитская, 24 · Ежедневно 09:00 – 21:00</p>
+      </div>
+      <div>
+        <p>Запись: <strong style="color:var(--emerald);">+7 (495) 000-33-44</strong> · Лицензия Л041-01137-77</p>
+        <p style="font-size:12px; margin-top:4px;">Демо-сайт для портфолио и рекламы</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="bookingModal">
+    <div class="modal">
+      <button class="close-x" onclick="closeBooking()">&times;</button>
+      <div id="bForm">
+        <h3 class="serif" style="font-size:28px; color:var(--emerald); margin-bottom:6px;">Запись на приём</h3>
+        <p id="bContext" style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">Перезвоним в течение 5 минут и подберём удобное время.</p>
+        <form onsubmit="submitForm(event)">
+          <div class="field"><label>Ваше имя</label><input type="text" required placeholder="Мария" /></div>
+          <div class="field"><label>Номер телефона</label><input type="tel" required placeholder="+7 (999) 000-00-00" /></div>
+          <div class="field">
+            <label>Удобное время для визита</label>
+            <select><option>Утро (09:00 – 13:00)</option><option>День (13:00 – 17:00)</option><option>Вечер (17:00 – 21:00)</option></select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Подтвердить запись</button>
+        </form>
+      </div>
+      <div id="bDone" style="display:none; text-align:center; padding:18px 0;">
+        <h3 class="serif" style="font-size:28px; color:var(--emerald); margin-bottom:8px;">Вы записаны!</h3>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:18px;">Администратор клиники свяжется с вами в ближайшие минуты для подтверждения времени.</p>
+        <button class="btn btn-soft" onclick="closeBooking()">Отлично</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const catalog = {
+      therapy: [
+        { name: 'Первичная консультация + 3D-план лечения', desc: 'Осмотр, фотопротокол и прозрачная смета', price: '1 500 ₽' },
+        { name: 'Лечение кариеса под микроскопом', desc: 'Эстетическая реставрация композитом Enamel Plus', price: '8 900 ₽' },
+        { name: 'Эндодонтическое лечение каналов', desc: 'Пломбирование горячей гуттаперчей с контролем КТ', price: '16 500 ₽' }
+      ],
+      hygiene: [
+        { name: 'Профессиональная гигиена GBT (Швейцария)', desc: 'Ультразвук + тёплый AirFlow + реминерализация', price: '6 900 ₽' },
+        { name: 'Отбеливание ZOOM 4', desc: 'Осветление до 8 тонов за 1 визит без чувствительности', price: '29 000 ₽' }
+      ],
+      implants: [
+        { name: 'Имплантация Osstem (под ключ)', desc: 'Имплант + установка + формирователь десны', price: '38 000 ₽' },
+        { name: 'Имплантация Straumann (Швейцария)', desc: 'Пожизненная гарантия производителя, быстрая приживаемость', price: '64 000 ₽' },
+        { name: 'Циркониевая коронка на имплант', desc: 'Идеальная анатомия и естественный оттенок эмали', price: '29 500 ₽' }
+      ],
+      ortho: [
+        { name: 'Керамические брекеты (1 челюсть)', desc: 'Эстетичная и незаметная коррекция прикуса', price: '59 000 ₽' },
+        { name: 'Лечение на прозрачных элайнерах', desc: '3D-прогноз улыбки до старта лечения', price: 'от 145 000 ₽' }
+      ]
+    };
+
+    function renderPrices(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('priceList').innerHTML = catalog[key].map(item => `
+        <div class="price-row">
+          <div>
+            <div class="svc-name">${item.name}</div>
+            <div class="svc-desc">${item.desc}</div>
+          </div>
+          <div class="svc-right">
+            <div class="svc-price">${item.price}</div>
+            <button class="btn btn-soft" style="padding:9px 16px; font-size:13px;" onclick="openBooking('${item.name}')">Записаться</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openBooking(ctx) {
+      document.getElementById('bContext').textContent = ctx ? 'Выбрано: ' + ctx : 'Перезвоним в течение 5 минут.';
+      document.getElementById('bForm').style.display = 'block';
+      document.getElementById('bDone').style.display = 'none';
+      document.getElementById('bookingModal').classList.add('open');
+    }
+    function closeBooking() { document.getElementById('bookingModal').classList.remove('open'); }
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('bForm').style.display = 'none';
+      document.getElementById('bDone').style.display = 'block';
+    }
+
+    renderPrices('therapy');
+  </script>
+</body>
+</html>

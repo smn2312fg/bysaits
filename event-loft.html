@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER LOFT — Аренда лофтов для праздников и мероприятий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #11100F;
+      --surface: #1A1816;
+      --surface-2: #24211E;
+      --gold: #D4AF7A;
+      --gold-light: #E8CDA0;
+      --text: #F5F1EA;
+      --muted: #A69F95;
+      --border: rgba(212, 175, 122, 0.18);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(17, 16, 15, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; letter-spacing: 2px; color: var(--gold-light);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo span { font-size: 11px; letter-spacing: 3px; color: var(--muted); font-family: 'Manrope', sans-serif; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 32px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold-light); transition: .2s; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      cursor: pointer; border: none; transition: all .25s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #15120E;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212, 175, 122, 0.3); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 92vh; padding: 130px 0 80px;
+      display: flex; align-items: flex-end;
+      background:
+        linear-gradient(180deg, rgba(17,16,15,0.45) 0%, rgba(17,16,15,0.65) 55%, #11100F 100%),
+        url('assets/event-loft-hero.jpg') center/cover no-repeat,
+        radial-gradient(circle at 70% 30%, #3a2b1c 0%, #11100F 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: end; }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(17,16,15,0.65);
+      color: var(--gold-light); font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.02; margin-bottom: 20px; }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero p { font-size: 17px; color: #D7D0C6; max-width: 560px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-stats {
+      background: rgba(26, 24, 22, 0.85); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; color: var(--gold-light); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Sections */
+    section { padding: 96px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+    .section-head h2 { font-size: clamp(34px, 4.5vw, 52px); line-height: 1.08; }
+    .section-head p { color: var(--muted); max-width: 460px; font-size: 15px; }
+
+    /* Filter tabs */
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .filter-btn {
+      padding: 9px 18px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--muted); font-size: 13px; cursor: pointer;
+      transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #15120E; border-color: var(--gold); font-weight: 600; }
+
+    /* Halls */
+    .halls-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hall-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .hall-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .hall-visual {
+      height: 220px; position: relative; padding: 18px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      background-size: cover; background-position: center;
+    }
+    .hall-v1 { background-image: linear-gradient(180deg, transparent 30%, rgba(17,16,15,0.85)), url('assets/event-loft-hero.jpg'); }
+    .hall-v2 { background-image: linear-gradient(135deg, rgba(212,175,122,0.28), rgba(17,16,15,0.9)), url('assets/event-loft-hero.jpg'); }
+    .hall-v3 { background-image: linear-gradient(225deg, rgba(160,90,60,0.3), rgba(17,16,15,0.92)), url('assets/event-loft-hero.jpg'); }
+    .badge {
+      padding: 5px 12px; border-radius: 999px; background: rgba(17,16,15,0.75);
+      border: 1px solid var(--border); font-size: 12px; color: var(--gold-light);
+    }
+    .hall-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .hall-body h3 { font-size: 28px; margin-bottom: 8px; }
+    .hall-meta { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .hall-desc { font-size: 14px; color: #C9C1B6; margin-bottom: 20px; flex: 1; }
+    .hall-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); }
+    .price { font-size: 20px; font-weight: 700; color: var(--gold-light); }
+    .price small { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+    /* Calculator */
+    .calc-box {
+      background: linear-gradient(145deg, var(--surface), #161412);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 40px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px;
+    }
+    .calc-group { margin-bottom: 26px; }
+    .calc-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; color: #E2DBD0; }
+    .calc-label strong { color: var(--gold-light); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .hall-select { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .hall-opt {
+      padding: 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); text-align: center; cursor: pointer; font-size: 13px;
+      transition: .2s;
+    }
+    .hall-opt.active { border-color: var(--gold); background: rgba(212,175,122,0.14); color: var(--gold-light); font-weight: 600; }
+    .addons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .addon-item {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      font-size: 13px; cursor: pointer;
+    }
+    .addon-item input { accent-color: var(--gold); width: 16px; height: 16px; }
+    .calc-summary {
+      background: rgba(17,16,15,0.75); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .calc-total { font-family: 'Cormorant Garamond', serif; font-size: 48px; color: var(--gold-light); line-height: 1.1; margin: 12px 0; }
+    .calc-breakdown { list-style: none; font-size: 13px; color: var(--muted); margin: 18px 0 24px; }
+    .calc-breakdown li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+
+    /* Features */
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .feature-icon { font-size: 24px; margin-bottom: 14px; color: var(--gold-light); }
+    .feature-card h3 { font-size: 24px; margin-bottom: 8px; }
+    .feature-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 52px 0; background: #0C0B0A;
+      color: var(--muted); font-size: 14px;
+    }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; align-items: center; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--gold);
+      border-radius: 20px; max-width: 460px; width: 100%; padding: 32px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px; background: none; border: none;
+      color: var(--muted); font-size: 24px; cursor: pointer;
+    }
+    .modal h3 { font-size: 32px; margin-bottom: 8px; color: var(--gold-light); }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 14px;
+    }
+    .success-msg { display: none; text-align: center; padding: 16px 0; }
+    .success-msg h4 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold-light); margin-bottom: 8px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .halls-grid, .calc-box, .features-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">ATELIER LOFT <span>events &amp; spaces</span></a>
+      <nav class="nav-links">
+        <a href="#halls">Залы</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#included">Что включено</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn btn-gold" onclick="openModal('Бронирование зала')">Забронировать</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Центр города · Работаем 24/7 без ограничений по шуму</div>
+        <h1>Пространства для <em>незабываемых</em> праздников</h1>
+        <p>Дизайнерские лофты с панорамными окнами, профессиональным светом, звуком 5 кВт и собственной барной зоной. Идеально для дней рождения, свадеб и закрытых вечеринок.</p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-gold">Рассчитать стоимость</a>
+          <a href="#halls" class="btn btn-outline">Выбрать зал</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">3 зала</div>
+          <div class="stat-label">от 75 до 180 м² в стиле современного лофта</div>
+        </div>
+        <div>
+          <div class="stat-num">до 120</div>
+          <div class="stat-label">гостей на фуршет или банкет</div>
+        </div>
+        <div>
+          <div class="stat-num">0 ₽</div>
+          <div class="stat-label">пробковый сбор — можно со своим кейтерингом</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9 ★</div>
+          <div class="stat-label">более 420 проведённых мероприятий</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="halls">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Наши площадки</h2>
+        </div>
+        <p>Выберите формат праздника — покажем залы, которые лучше всего подойдут по площади, посадке и атмосфере.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterHalls('all', this)">Все залы</button>
+        <button class="filter-btn" onclick="filterHalls('birthday', this)">День рождения</button>
+        <button class="filter-btn" onclick="filterHalls('wedding', this)">Свадьба</button>
+        <button class="filter-btn" onclick="filterHalls('corporate', this)">Корпоратив</button>
+      </div>
+
+      <div class="halls-grid">
+        <article class="hall-card" data-tags="all birthday wedding corporate">
+          <div class="hall-visual hall-v1">
+            <span class="badge">Хит бронирований</span>
+            <span class="badge">180 м²</span>
+          </div>
+          <div class="hall-body">
+            <h3>Зал «Галерея»</h3>
+            <div class="hall-meta"><span>До 120 гостей</span><span>•</span><span>Потолки 5.2 м</span></div>
+            <p class="hall-desc">Просторный флагманский лофт с арочными окнами, сценой, проектором 4K и лаунж-зоной на втором уровне.</p>
+            <div class="hall-footer">
+              <div class="price">6 500 ₽ <small>/ час</small></div>
+              <button class="btn btn-outline" onclick="openModal('Зал «Галерея»')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hall-card" data-tags="all birthday wedding">
+          <div class="hall-visual hall-v2">
+            <span class="badge">Панорамный вид</span>
+            <span class="badge">120 м²</span>
+          </div>
+          <div class="hall-body">
+            <h3>Лофт «Терраса»</h3>
+            <div class="hall-meta"><span>До 70 гостей</span><span>•</span><span>Выход на веранду</span></div>
+            <p class="hall-desc">Светлый зал с выходом на открытую террасу, гирляндами, зоной барбекю и фотозоной с живыми растениями.</p>
+            <div class="hall-footer">
+              <div class="price">4 900 ₽ <small>/ час</small></div>
+              <button class="btn btn-outline" onclick="openModal('Лофт «Терраса»')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hall-card" data-tags="all birthday corporate">
+          <div class="hall-visual hall-v3">
+            <span class="badge">Камерный формат</span>
+            <span class="badge">75 м²</span>
+          </div>
+          <div class="hall-body">
+            <h3>«Камерный Бар»</h3>
+            <div class="hall-meta"><span>До 35 гостей</span><span>•</span><span>Своя барная стойка</span></div>
+            <p class="hall-desc">Уютное пространство для душевных вечеринок, караоке, настольных игр и камерных дней рождения.</p>
+            <div class="hall-footer">
+              <div class="price">3 400 ₽ <small>/ час</small></div>
+              <button class="btn btn-outline" onclick="openModal('«Камерный Бар»')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Калькулятор аренды</h2>
+        <p>Рассчитайте ориентировочный бюджет праздника за 15 секунд — без скрытых доплат.</p>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="calc-group">
+            <div class="calc-label"><span>1. Выберите зал</span></div>
+            <div class="hall-select">
+              <div class="hall-opt active" data-rate="6500" data-name="Зал «Галерея»" onclick="selectCalcHall(this)">Галерея<br><small>6 500 ₽/ч</small></div>
+              <div class="hall-opt" data-rate="4900" data-name="Лофт «Терраса»" onclick="selectCalcHall(this)">Терраса<br><small>4 900 ₽/ч</small></div>
+              <div class="hall-opt" data-rate="3400" data-name="«Камерный Бар»" onclick="selectCalcHall(this)">Камерный Бар<br><small>3 400 ₽/ч</small></div>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label"><span>2. Длительность аренды</span><strong id="hoursVal">5 часов</strong></div>
+            <input type="range" id="hoursRange" min="3" max="12" value="5" oninput="updateCalc()" />
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label"><span>3. Количество гостей</span><strong id="guestsVal">30 гостей</strong></div>
+            <input type="range" id="guestsRange" min="10" max="120" step="5" value="30" oninput="updateCalc()" />
+          </div>
+
+          <div class="calc-group" style="margin-bottom:0;">
+            <div class="calc-label"><span>4. Дополнительные опции</span></div>
+            <div class="addons">
+              <label class="addon-item"><input type="checkbox" class="addon-cb" value="12000" data-label="Диджей + светооператор" onchange="updateCalc()"> Диджей + свет (+12 000 ₽)</label>
+              <label class="addon-item"><input type="checkbox" class="addon-cb" value="15000" data-label="Фуршет / кейтеринг" onchange="updateCalc()"> Кейтеринг (+15 000 ₽)</label>
+              <label class="addon-item"><input type="checkbox" class="addon-cb" value="8000" data-label="Фотограф (3 часа)" onchange="updateCalc()"> Фотограф (+8 000 ₽)</label>
+              <label class="addon-item"><input type="checkbox" class="addon-cb" value="9000" data-label="Праздничный декор" onchange="updateCalc()"> Декор зала (+9 000 ₽)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <div style="font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted);">Предварительный расчёт</div>
+            <div class="calc-total" id="totalPrice">32 500 ₽</div>
+            <ul class="calc-breakdown" id="calcBreakdown"></ul>
+          </div>
+          <button class="btn btn-gold" style="width:100%;" onclick="openModalWithCalc()">Зафиксировать дату</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="container">
+      <div class="section-head">
+        <h2>Уже включено в аренду</h2>
+        <p>Никаких доплат за базовую технику и подготовку площадки — приезжайте и празднуйте.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Звук и свет</h3>
+          <p>Акустика 5 кВт, 2 радиомикрофона, микшерный пульт и сценарии тёплого вечернего света.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Бар и посуда</h3>
+          <p>Холодильники, льдогенератор, бокалы на всех гостей и зона для вашего кейтеринга.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Администратор</h3>
+          <p>Помогает встретить гостей, настроить звук и решить любые организационные вопросы.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Финальный клининг</h3>
+          <p>После праздника вы просто отдыхаете — уборку и вывоз мусора берём на себя.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="container footer-row">
+      <div>
+        <div class="logo">ATELIER LOFT</div>
+        <p style="margin-top:8px;">Москва, Берсеневская наб., 6с3 · Ежедневно 24/7</p>
+      </div>
+      <div>
+        <p>Телефон: <strong style="color:var(--text);">+7 (495) 000-11-22</strong> · Telegram: <strong style="color:var(--gold-light);">@atelier_loft_demo</strong></p>
+        <p style="font-size:12px; margin-top:4px;">Демо-сайт для портфолио и рекламы</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modalFormWrap">
+        <h3 id="modalTitle">Забронировать зал</h3>
+        <p id="modalSub">Оставьте контакты — администратор перезвонит в течение 10 минут и покажет свободные даты.</p>
+        <form onsubmit="submitBooking(event)">
+          <div class="field">
+            <label>Ваше имя</label>
+            <input type="text" required placeholder="Александр" />
+          </div>
+          <div class="field">
+            <label>Телефон или Telegram</label>
+            <input type="text" required placeholder="+7 (999) 123-45-67" />
+          </div>
+          <div class="field">
+            <label>Планируемая дата</label>
+            <input type="date" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; margin-top:8px;">Отправить заявку</button>
+        </form>
+      </div>
+      <div class="success-msg" id="modalSuccess">
+        <h4>Заявка принята!</h4>
+        <p>Мы уже проверяем свободные слоты. Администратор свяжется с вами в ближайшие 10 минут.</p>
+        <button class="btn btn-outline" onclick="closeModal()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRate = 6500;
+    let currentHallName = 'Зал «Галерея»';
+
+    function filterHalls(tag, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.hall-card').forEach(card => {
+        const tags = card.dataset.tags.split(' ');
+        card.style.display = tags.includes(tag) ? 'flex' : 'none';
+      });
+    }
+
+    function selectCalcHall(el) {
+      document.querySelectorAll('.hall-opt').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+      currentRate = Number(el.dataset.rate);
+      currentHallName = el.dataset.name;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const hours = Number(document.getElementById('hoursRange').value);
+      const guests = Number(document.getElementById('guestsRange').value);
+      document.getElementById('hoursVal').textContent = hours + ' ч.';
+      document.getElementById('guestsVal').textContent = guests + ' гостей';
+
+      let base = currentRate * hours;
+      let total = base;
+      const lines = [`<li><span>${currentHallName} (${hours} ч.)</span><strong>${base.toLocaleString('ru-RU')} ₽</strong></li>`];
+
+      document.querySelectorAll('.addon-cb:checked').forEach(cb => {
+        const val = Number(cb.value);
+        total += val;
+        lines.push(`<li><span>${cb.dataset.label}</span><strong>+${val.toLocaleString('ru-RU')} ₽</strong></li>`);
+      });
+
+      document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('calcBreakdown').innerHTML = lines.join('');
+    }
+
+    function openModal(title, sub) {
+      document.getElementById('modalTitle').textContent = title || 'Забронировать зал';
+      if (sub) document.getElementById('modalSub').textContent = sub;
+      document.getElementById('modalFormWrap').style.display = 'block';
+      document.getElementById('modalSuccess').style.display = 'none';
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function openModalWithCalc() {
+      const total = document.getElementById('totalPrice').textContent;
+      const hours = document.getElementById('hoursRange').value;
+      openModal('Бронь: ' + currentHallName, `Предварительный расчёт: ${total} за ${hours} ч. Оставьте контакты для фиксации даты.`);
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById('modalFormWrap').style.display = 'none';
+      document.getElementById('modalSuccess').style.display = 'block';
+    }
+
+    updateCalc();
+  </script>
+</body>
+</html>
