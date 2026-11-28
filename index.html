@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Разработка сайтов под ключ и Telegram-ботов — Портфолио</title>
+  <meta name="description" content="Разработка современных сайтов под ключ, лендингов и Telegram-ботов. Адаптивный дизайн, онлайн-запись, подключение домена и хостинга. Смотрите живые примеры работ и пишите в Telegram." />
+  <meta name="keywords" content="купить сайт, разработать сайт, заказать сайт под ключ, создание лендингов, разработка telegram ботов, веб-разработчик портфолио" />
+  <meta property="og:title" content="Разработка сайтов под ключ и Telegram-ботов — Портфолио" />
+  <meta property="og:description" content="Современные сайты для бизнеса под ключ: дизайн, вёрстка, домен, хостинг и заявки сразу в Telegram." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070C;
+      --surface: rgba(17, 22, 34, 0.72);
+      --surface-solid: #101521;
+      --surface-2: #171F31;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-glow: rgba(94, 234, 212, 0.42);
+      --text: #F5F8FD;
+      --muted: #93A0B8;
+      --accent: #5EEAD4;
+      --accent-2: #38BDF8;
+      --accent-3: #818CF8;
+      --tg: #2AABEE;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient background + subtle architectural grid */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 25%, black 30%, transparent 82%);
+    }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(110px); z-index: -3; pointer-events: none;
+      opacity: 0.45; animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #38BDF8, transparent 70%); top: -180px; left: -120px; }
+    .orb-2 { width: 460px; height: 460px; background: radial-gradient(circle, #5EEAD4, transparent 70%); top: 120px; right: -140px; animation-delay: -5s; }
+    .orb-3 { width: 420px; height: 420px; background: radial-gradient(circle, #818CF8, transparent 70%); bottom: -160px; left: 35%; opacity: 0.25; animation-delay: -9s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(35px, 28px) scale(1.08); }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(5, 7, 12, 0.72);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+    .logo {
+      font-family: 'Space Grotesk', 'Manrope', sans-serif;
+      font-weight: 700; font-size: 18px; letter-spacing: -0.2px;
+      display: flex; align-items: center; gap: 11px;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      color: #05070C; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+      box-shadow: 0 0 24px rgba(94, 234, 212, 0.35);
+    }
+    .nav-links { display: flex; gap: 30px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 24px; border-radius: 13px; font-size: 14px; font-weight: 700;
+      cursor: pointer; border: none; transition: all .25s cubic-bezier(.2,.8,.2,1);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041016;
+      box-shadow: 0 8px 26px rgba(94, 234, 212, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(56, 189, 248, 0.34); }
+    .btn-tg {
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(42, 171, 238, 0.24);
+    }
+    .btn-tg:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(42, 171, 238, 0.38); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04); color: var(--text);
+      border: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(94,234,212,0.06); }
+
+    /* Hero */
+    .hero { padding: 78px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 48px; align-items: center; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(94, 234, 212, 0.08); border: 1px solid rgba(94, 234, 212, 0.28);
+      color: var(--accent); font-size: 12.5px; font-weight: 600; margin-bottom: 24px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(94, 234, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(94, 234, 212, 0); }
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', 'Manrope', sans-serif;
+      font-size: clamp(38px, 5vw, 60px); line-height: 1.05; letter-spacing: -1px;
+      margin-bottom: 22px;
+    }
+    .grad-text {
+      background: linear-gradient(120deg, #5EEAD4 0%, #38BDF8 50%, #A5B4FC 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-lead { font-size: 17px; color: var(--muted); max-width: 540px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 16px; padding: 16px 18px;
+    }
+    .stat-box strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 23px; color: var(--text); }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+
+    /* Hero Showcase Visual */
+    .hero-visual { position: relative; }
+    .browser-stage {
+      background: linear-gradient(160deg, rgba(23,31,49,0.9), rgba(13,17,28,0.95));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(94,234,212,0.08);
+    }
+    .stage-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #FF5F56; }
+    .dots i:nth-child(2) { background: #FFBD2E; }
+    .dots i:nth-child(3) { background: #27C93F; }
+    .stage-url {
+      font-size: 12px; color: var(--muted); background: rgba(0,0,0,0.35);
+      padding: 4px 14px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .stage-body { position: relative; height: 320px; overflow: hidden; cursor: pointer; }
+    .stage-body img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .6s ease, opacity .35s ease;
+    }
+    .stage-body:hover img { transform: scale(1.04); }
+    .stage-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(5,7,12,0.92) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 22px;
+    }
+    .stage-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 12px; background: rgba(8,10,16,0.9); border-top: 1px solid var(--border);
+    }
+    .stage-tab {
+      padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,0.03);
+      border: 1px solid transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: .2s; text-align: center;
+    }
+    .stage-tab.active, .stage-tab:hover {
+      background: rgba(94, 234, 212, 0.12); border-color: rgba(94, 234, 212, 0.35); color: var(--accent);
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.015); padding: 18px 0; overflow: hidden; margin: 16px 0 10px;
+    }
+    .marquee-track {
+      display: flex; gap: 36px; width: max-content;
+      animation: marquee 28s linear infinite;
+      font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 12px; }
+    .marquee-track span::after { content: "✦"; color: var(--accent); font-size: 11px; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+    .sec-kicker { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .sec-head h2 { font-family: 'Space Grotesk', 'Manrope', sans-serif; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; }
+    .sec-head p { color: var(--muted); max-width: 470px; font-size: 15px; }
+
+    /* Portfolio Cards */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .work-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; backdrop-filter: blur(12px);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-glow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(94, 234, 212, 0.08);
+    }
+    .mini-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: rgba(255,255,255,0.025); border-bottom: 1px solid var(--border);
+    }
+    .mini-url { font-size: 11px; color: var(--muted); font-family: 'Space Grotesk', monospace; }
+    .work-thumb { position: relative; height: 215px; overflow: hidden; background: #141B2B; }
+    .work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .work-card:hover .work-thumb img { transform: scale(1.06); }
+    .work-badge {
+      position: absolute; bottom: 12px; left: 12px;
+      padding: 5px 12px; border-radius: 999px; background: rgba(5, 7, 12, 0.8);
+      backdrop-filter: blur(8px); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; color: var(--accent);
+    }
+    .work-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .work-body h3 { font-size: 22px; margin-bottom: 8px; }
+    .work-body p { font-size: 14px; color: var(--muted); margin-bottom: 18px; flex: 1; }
+    .work-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .work-tags span {
+      font-size: 11.5px; padding: 4px 10px; border-radius: 7px;
+      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.06); color: #CBD5E1;
+    }
+    .work-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* About strip */
+    .about-card {
+      background: linear-gradient(145deg, rgba(23,31,49,0.75), rgba(14,18,30,0.85));
+      border: 1px solid var(--border); border-radius: 26px; padding: 42px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;
+    }
+    .about-card h2 { font-family: 'Space Grotesk', 'Manrope', sans-serif; font-size: clamp(26px, 3.5vw, 36px); margin-bottom: 14px; }
+    .about-card p { color: #C2CCE0; font-size: 15.5px; margin-bottom: 18px; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .skill-pill {
+      background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px;
+    }
+    .skill-pill strong { display: block; font-size: 14px; color: var(--accent); margin-bottom: 2px; }
+    .skill-pill span { font-size: 12.5px; color: var(--muted); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; backdrop-filter: blur(12px); transition: transform .25s ease;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(170deg, rgba(94,234,212,0.1), rgba(16,21,33,0.9));
+      box-shadow: 0 20px 55px rgba(94, 234, 212, 0.1);
+    }
+    .pop-badge {
+      position: absolute; top: -13px; right: 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070C; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .price-card h3 { font-size: 22px; margin-bottom: 6px; }
+    .price-sub { font-size: 13.5px; color: var(--muted); }
+    .price-val { font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; color: var(--text); margin: 18px 0 8px; }
+    .price-val span { font-size: 16px; color: var(--accent); font-weight: 600; }
+    .price-list { list-style: none; margin: 18px 0 28px; font-size: 14px; color: #C7D0E0; }
+    .price-list li { padding: 7px 0; display: flex; gap: 10px; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+    .price-list li:last-child { border-bottom: none; }
+    .price-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+    /* Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+    }
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text);
+      padding: 20px 24px; text-align: left; font-size: 16px; font-weight: 600; font-family: inherit;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-q span { color: var(--accent); font-size: 20px; transition: transform .2s; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 24px 20px; font-size: 14.5px; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* CTA Contact */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(42, 171, 238, 0.18), rgba(94, 234, 212, 0.1), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border-glow); border-radius: 28px; padding: 52px;
+      display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .cta-box h2 { font-family: 'Space Grotesk', 'Manrope', sans-serif; font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 10px; }
+    .cta-box p { color: #D3DCEB; max-width: 520px; font-size: 16px; }
+
+    footer { border-top: 1px solid var(--border); padding: 38px 0; color: var(--muted); font-size: 13.5px; }
+    .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /* Preview Modal with Desktop / Mobile Switcher */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(3, 5, 10, 0.86); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .preview-modal {
+      background: var(--surface-solid); border: 1px solid var(--border-glow); border-radius: 22px;
+      width: min(1160px, 96vw); height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0,0,0,0.7);
+    }
+    .preview-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    }
+    .vp-switch { display: flex; gap: 6px; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 10px; }
+    .vp-btn {
+      padding: 6px 12px; border-radius: 7px; border: none; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .vp-btn.active { background: var(--accent); color: #05070C; }
+    .frame-stage { flex: 1; display: flex; justify-content: center; background: #0B0F19; overflow: auto; }
+    .preview-frame { border: none; width: 100%; height: 100%; background: #fff; transition: width .3s ease; }
+    .preview-frame.mobile { width: 390px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Interactive Service Selector & Calculator */
+    .price-card { cursor: pointer; }
+    .price-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(170deg, rgba(94,234,212,0.12), rgba(16,21,33,0.94));
+      box-shadow: 0 22px 60px rgba(94, 234, 212, 0.14), 0 0 0 1px rgba(94, 234, 212, 0.45);
+    }
+    .select-indicator {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700;
+      color: var(--muted); padding: 10px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      justify-content: center; transition: .2s;
+    }
+    .price-card.selected .select-indicator {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070C; border-color: transparent;
+    }
+    .calc-panel {
+      margin-top: 32px;
+      background: linear-gradient(155deg, rgba(20, 27, 44, 0.88), rgba(10, 14, 24, 0.94));
+      border: 1px solid var(--border-glow);
+      border-radius: 26px; padding: 36px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .calc-block { margin-bottom: 26px; }
+    .calc-block:last-child { margin-bottom: 0; }
+    .calc-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 12px; font-size: 14.5px; font-weight: 700; color: var(--text);
+    }
+    .calc-head strong { color: var(--accent); }
+    .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .opt-btn {
+      padding: 13px 12px; border-radius: 13px; text-align: left;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; transition: .2s; font-family: inherit;
+    }
+    .opt-btn:hover { border-color: rgba(94, 234, 212, 0.45); }
+    .opt-btn.active {
+      background: rgba(94, 234, 212, 0.13); border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(94, 234, 212, 0.1);
+    }
+    .opt-btn .opt-t { display: block; font-size: 13.5px; font-weight: 700; }
+    .opt-btn .opt-p { display: block; font-size: 12px; color: var(--accent); margin-top: 3px; font-weight: 600; }
+    .opt-btn .opt-d { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .months-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+    .months-row input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--accent); cursor: pointer; }
+    .quick-m { display: flex; gap: 6px; }
+    .qm-btn {
+      padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .qm-btn.active, .qm-btn:hover { background: var(--accent); color: #05070C; border-color: var(--accent); }
+    .calc-summary {
+      background: rgba(5, 7, 12, 0.72); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sum-kicker { font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .sum-total {
+      font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700;
+      background: linear-gradient(120deg, #5EEAD4, #38BDF8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.1; margin: 10px 0 4px;
+    }
+    .sum-note { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+    .sum-list { list-style: none; font-size: 13.5px; margin-bottom: 22px; }
+    .sum-list li {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); color: #CBD5E1;
+    }
+    .sum-list li strong { color: var(--text); white-space: nowrap; }
+    .sum-list li.highlight strong { color: var(--accent); }
+    .calc-alt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .direct-form { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.12); }
+    .direct-form.enabled { display: block; }
+    .direct-input {
+      width: 100%; padding: 11px 13px; border-radius: 11px; margin-bottom: 8px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      color: var(--text); font-size: 13.5px; font-family: inherit;
+    }
+    .direct-input:focus { outline: none; border-color: var(--accent); }
+    .direct-status { font-size: 12.5px; margin-top: 8px; text-align: center; color: var(--accent); display: none; }
+    .btn-mini {
+      padding: 10px 12px; border-radius: 11px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; text-align: center; transition: .2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-mini:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .review-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      backdrop-filter: blur(12px); transition: transform .25s ease, border-color .25s ease;
+    }
+    .review-card:hover { transform: translateY(-4px); border-color: var(--border-glow); }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .review-stars { color: #FBBF24; font-size: 14px; letter-spacing: 2px; }
+    .review-tag {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(94, 234, 212, 0.08); border: 1px solid rgba(94, 234, 212, 0.25); color: var(--accent);
+    }
+    .review-text { font-size: 14.5px; color: #D7E0EE; margin-bottom: 16px; line-height: 1.65; }
+    .review-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-size: 12.5px; font-weight: 600; }
+    .review-links a { color: var(--accent); border-bottom: 1px dashed rgba(94, 234, 212, 0.45); transition: opacity .2s; }
+    .review-links a:hover { opacity: 0.8; }
+    .review-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .review-ava {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-2); font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .review-author strong { display: block; font-size: 14px; }
+    .review-author span { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .portfolio-grid, .about-card, .pricing-grid, .steps-grid, .calc-panel, .opt-grid-2, .opt-grid-3, .reviews-grid, .calc-alt-actions { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .cta-box { padding: 32px 24px; }
+      .calc-panel { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-mark">&lt;/&gt;</span> Разработка сайтов</a>
+      <nav class="nav-links">
+        <a href="#portfolio">Примеры работ</a>
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-tg" href="https://t.me/matleikaagentbot" target="_blank" rel="noopener">Написать в бота</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-pill"><span class="pulse-dot"></span> Свободен для новых проектов · Заявки через Telegram-бота</div>
+        <h1>Сайты, которые <span class="grad-text">выглядят дорого</span> и приносят заявки</h1>
+        <p class="hero-lead">Разрабатываю современные сайты под ключ и Telegram-боты для бизнеса: индивидуальный дизайн, адаптив под смартфоны, калькуляторы, онлайн-запись и запуск на домене.</p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">Смотреть портфолио</a>
+          <a href="https://t.me/matleikaagentbot" target="_blank" rel="noopener" class="btn btn-tg">Написать в бота</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>3–7 дней</strong><span>быстрый запуск проекта</span></div>
+          <div class="stat-box"><strong>Под ключ</strong><span>дизайн, код и запуск</span></div>
+          <div class="stat-box"><strong>100%</strong><span>адаптация под телефоны</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="browser-stage">
+          <div class="stage-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="stage-url" id="stageUrl">atelier-loft.ru</div>
+            <div style="width:42px;"></div>
+          </div>
+          <div class="stage-body" onclick="openCurrentStage()">
+            <img id="stageImg" src="assets/event-loft-hero.jpg" alt="Превью проекта" />
+            <div class="stage-overlay">
+              <div style="font-size:11.5px; color:var(--accent); font-weight:700; letter-spacing:1.2px; text-transform:uppercase;" id="stageCat">Аренда и ивенты</div>
+              <div style="font-size:24px; font-weight:800; margin:4px 0 6px;" id="stageTitle">ATELIER LOFT</div>
+              <div style="font-size:13px; color:#CBD5E1;">Нажмите, чтобы открыть живой предпросмотр сайта →</div>
+            </div>
+          </div>
+          <div class="stage-tabs">
+            <button class="stage-tab active" onclick="switchStage(0, this)">Лофты</button>
+            <button class="stage-tab" onclick="switchStage(1, this)">Стоматология</button>
+            <button class="stage-tab" onclick="switchStage(2, this)">Косметология</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Лендинги под ключ</span>
+      <span>Адаптивная вёрстка</span>
+      <span>Telegram-боты</span>
+      <span>Telegram Mini Apps</span>
+      <span>Калькуляторы и квизы</span>
+      <span>Онлайн-бронирование</span>
+      <span>Подключение домена и хостинга</span>
+      <span>SEO-структура</span>
+      <span>Лендинги под ключ</span>
+      <span>Адаптивная вёрстка</span>
+      <span>Telegram-боты</span>
+      <span>Telegram Mini Apps</span>
+      <span>Калькуляторы и квизы</span>
+      <span>Онлайн-бронирование</span>
+      <span>Подключение домена и хостинга</span>
+      <span>SEO-структура</span>
+    </div>
+  </div>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">Портфолио</div>
+          <h2>Живые примеры моих сайтов</h2>
+        </div>
+        <p>Каждый проект можно покликать прямо здесь в окне предпросмотра (на ПК и телефоне) или открыть на весь экран.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="work-card reveal">
+          <div class="mini-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="mini-url">atelier-loft.ru</div>
+          </div>
+          <div class="work-thumb">
+            <img src="assets/event-loft-hero.jpg" alt="Пример сайта аренды лофтов для праздников" />
+            <span class="work-badge">Аренда и ивенты</span>
+          </div>
+          <div class="work-body">
+            <h3>ATELIER LOFT</h3>
+            <p>Премиальный сайт аренды помещений и лофтов для праздников, свадеб и корпоративов.</p>
+            <div class="work-tags">
+              <span>Фильтр залов</span><span>Калькулятор цены</span><span>Форма брони</span>
+            </div>
+            <div class="work-actions">
+              <button class="btn btn-ghost" onclick="openPreview('event-loft.html', 'ATELIER LOFT — Аренда лофтов')">Предпросмотр</button>
+              <a class="btn btn-primary" href="event-loft.html" target="_blank">Открыть ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="mini-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="mini-url">nordic-dental.ru</div>
+          </div>
+          <div class="work-thumb">
+            <img src="assets/dental-hero.jpg" alt="Пример сайта стоматологической клиники" />
+            <span class="work-badge">Стоматология</span>
+          </div>
+          <div class="work-body">
+            <h3>NORDIC DENTAL</h3>
+            <p>Чистый и доверительный сайт стоматологической клиники с прозрачным прайсом и командой врачей.</p>
+            <div class="work-tags">
+              <span>Табы с прайсом</span><span>Карточки врачей</span><span>Запись на приём</span>
+            </div>
+            <div class="work-actions">
+              <button class="btn btn-ghost" onclick="openPreview('dental-clinic.html', 'NORDIC DENTAL — Стоматология')">Предпросмотр</button>
+              <a class="btn btn-primary" href="dental-clinic.html" target="_blank">Открыть ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="mini-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="mini-url">eclat-clinic.ru</div>
+          </div>
+          <div class="work-thumb">
+            <img src="assets/cosmetology-hero.jpg" alt="Пример сайта клиники косметологии" />
+            <span class="work-badge">Косметология</span>
+          </div>
+          <div class="work-body">
+            <h3>ÉCLAT CLINIC</h3>
+            <p>Эстетичный сайт клиники косметологии с подбором процедур по цели кожи и онлайн-записью.</p>
+            <div class="work-tags">
+              <span>Подбор ухода</span><span>Фильтр процедур</span><span>Онлайн-запись</span>
+            </div>
+            <div class="work-actions">
+              <button class="btn btn-ghost" onclick="openPreview('cosmetology.html', 'ÉCLAT CLINIC — Косметология')">Предпросмотр</button>
+              <a class="btn btn-primary" href="cosmetology.html" target="_blank">Открыть ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top: 10px;">
+    <div class="container">
+      <div class="about-card reveal">
+        <div>
+          <div class="sec-kicker">Обо мне</div>
+          <h2>Начинающий IT-специалист с практическим опытом</h2>
+          <p>Я занимаюсь веб-разработкой и созданием Telegram-ботов. Сейчас активно собираю сильные коммерческие кейсы, поэтому лично погружаюсь в каждый проект, делаю современно, быстро и без агентских наценок.</p>
+          <p style="margin-bottom: 0;">Вы получаете не шаблонный конструктор, а чистый быстрый сайт с продуманной структурой и реальной пользой для бизнеса.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-pill"><strong>Фронтенд</strong><span>HTML5, CSS3, JavaScript, адаптив</span></div>
+          <div class="skill-pill"><strong>Telegram</strong><span>Боты, заявки, Mini Apps</span></div>
+          <div class="skill-pill"><strong>Запуск</strong><span>Домен, хостинг, SSL-сертификат</span></div>
+          <div class="skill-pill"><strong>Интерактив</strong><span>Калькуляторы, фильтры, запись</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">Услуги и расчёт</div>
+          <h2>Выберите формат и рассчитайте стоимость</h2>
+        </div>
+        <p>Нажмите на нужную карточку ниже, выберите тариф и срок хостинга, а также красивый адрес сайта — калькулятор сразу покажет точную смету.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card selected reveal" id="svc-ads" onclick="selectService('ads', 'Сайт для рекламы и услуг', 3000, this)">
+          <div>
+            <h3>Сайт для рекламы и услуг</h3>
+            <p class="price-sub">Продающий сайт для мастеров, услуг и запуска рекламы</p>
+            <div class="price-val"><span>от</span> 3 000 ₽</div>
+            <ul class="price-list">
+              <li>Современный дизайн и адаптив под телефоны</li>
+              <li>Блоки с ценами, примерами и отзывами</li>
+              <li>Форма заявки с отправкой в ваш Telegram</li>
+              <li>Быстрый запуск за 2–4 дня</li>
+            </ul>
+          </div>
+          <div class="select-indicator">✓ Выбрано для расчёта</div>
+        </div>
+
+        <div class="price-card reveal" id="svc-local" onclick="selectService('local', 'Сайт для локального бизнеса', 6000, this)">
+          <div class="pop-badge">Хит для бизнеса</div>
+          <div>
+            <h3>Сайт для локального бизнеса</h3>
+            <p class="price-sub">Лофты, клиники, салоны, студии — с онлайн-записью</p>
+            <div class="price-val"><span>от</span> 6 000 ₽</div>
+            <ul class="price-list">
+              <li>Всё из формата «Сайт для рекламы и услуг»</li>
+              <li>Онлайн-бронирование и учёт занятых дат</li>
+              <li>Калькулятор цены, каталог или врачи/залы</li>
+              <li>Подготовка под поиск Google и Яндекс</li>
+            </ul>
+          </div>
+          <div class="select-indicator">Выбрать этот формат</div>
+        </div>
+
+        <div class="price-card reveal" id="svc-bot" onclick="selectService('bot', 'Telegram-бот или сайт с мини-игрой', 4000, this)">
+          <div>
+            <h3>Telegram-бот / сайт с мини-игрой</h3>
+            <p class="price-sub">Бот для продаж, заявок или интерактив прямо в Telegram</p>
+            <div class="price-val"><span>от</span> 4 000 ₽</div>
+            <ul class="price-list">
+              <li>Бот-визитка, каталог или запись клиентов</li>
+              <li>Веб-интерфейс или мини-игра внутри Telegram</li>
+              <li>Мгновенные уведомления о заявках</li>
+              <li>Стабильная работа 24/7</li>
+            </ul>
+          </div>
+          <div class="select-indicator">Выбрать этот формат</div>
+        </div>
+      </div>
+
+      <div class="calc-panel reveal" id="calculator">
+        <div>
+          <div class="calc-block">
+            <div class="calc-head">
+              <span>1. Хостинг (размещение сайта в сети)</span>
+              <strong id="hostingLabel">Минимальный хостинг · 6 мес.</strong>
+            </div>
+            <div class="opt-grid-2">
+              <button type="button" class="opt-btn active" onclick="selectHosting('min', 'Минимальный хостинг', 300, this)">
+                <span class="opt-t">Минимальный</span>
+                <span class="opt-p">300 ₽ / мес</span>
+                <span class="opt-d">Надёжный хостинг РФ</span>
+              </button>
+              <button type="button" class="opt-btn" onclick="selectHosting('max', 'Максимальный VPS', 600, this)">
+                <span class="opt-t">Максимальный</span>
+                <span class="opt-p">600 ₽ / мес</span>
+                <span class="opt-d">Под бота, базу и нагрузку</span>
+              </button>
+            </div>
+            <div class="months-row">
+              <span style="font-size:13px; color:var(--muted);">Срок хостинга:</span>
+              <input type="range" id="monthsRange" min="1" max="12" value="6" oninput="setMonths(this.value)" />
+              <div class="quick-m">
+                <button type="button" class="qm-btn" onclick="setMonths(3)">3 мес</button>
+                <button type="button" class="qm-btn active" onclick="setMonths(6)">6 мес</button>
+                <button type="button" class="qm-btn" onclick="setMonths(12)">1 год</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-block">
+            <div class="calc-head">
+              <span>2. Красивый адрес сайта (домен на 1 год)</span>
+              <strong id="domainLabel">Домен .ru / .рф — 490 ₽</strong>
+            </div>
+            <div class="opt-grid-3">
+              <button type="button" class="opt-btn active" onclick="selectDomain('Домен .ru / .рф', 490, this)">
+                <span class="opt-t">.ru / .рф</span>
+                <span class="opt-p">490 ₽ / год</span>
+                <span class="opt-d">site.ru</span>
+              </button>
+              <button type="button" class="opt-btn" onclick="selectDomain('Домен .com / .pro', 1600, this)">
+                <span class="opt-t">.com / .pro</span>
+                <span class="opt-p">1 600 ₽ / год</span>
+                <span class="opt-d">brand.com</span>
+              </button>
+              <button type="button" class="opt-btn" onclick="selectDomain('Короткое премиум-имя', 3500, this)">
+                <span class="opt-t">Красивое имя</span>
+                <span class="opt-p">3 500 ₽ / год</span>
+                <span class="opt-d">Подбор короткого</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <div class="sum-kicker">Примерный расчёт проекта</div>
+            <div class="sum-total" id="calcTotal">5 290 ₽</div>
+            <div class="sum-note" id="calcSelectedTitle">Формат: Сайт для рекламы и услуг</div>
+            <ul class="sum-list" id="calcBreakdown"></ul>
+          </div>
+          <div>
+            <a id="calcTgLink" class="btn btn-tg" style="width:100%; padding:15px 20px;" href="https://t.me/matleikaagentbot?start=ads_min_6_ru" target="_blank" rel="noopener">Отправить расчёт в бота →</a>
+            <div class="calc-alt-actions">
+              <a id="calcTgAppLink" class="btn-mini" href="tg://resolve?domain=matleikaagentbot&start=ads_min_6_ru">Открыть бота (tg://)</a>
+              <button type="button" id="copyCalcBtn" class="btn-mini" onclick="copyCalcText()">Скопировать расчёт</button>
+            </div>
+            <form id="directOrderForm" class="direct-form" onsubmit="submitDirectOrder(event)">
+              <input class="direct-input" id="leadName" type="text" required placeholder="Ваше имя" />
+              <input class="direct-input" id="leadContact" type="text" required placeholder="Ваш @telegram или телефон" />
+              <button type="submit" id="leadSubmitBtn" class="btn btn-primary" style="width:100%; padding:12px 18px;">Отправить заявку прямо с сайта</button>
+              <div id="leadStatus" class="direct-status"></div>
+            </form>
+            <div style="font-size:11.5px; color:var(--muted); text-align:center; margin-top:10px;">Нажмите «Отправить расчёт в бота» — в @matleikaagentbot сразу передадутся выбранные параметры</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top: 10px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">Этапы</div>
+          <h2>Как проходит запуск</h2>
+        </div>
+        <p>Всего 4 шага от сообщения в Telegram до работающего сайта.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">01</div>
+          <h3>Бриф в Telegram</h3>
+          <p>Обсуждаем ваш бизнес, цель сайта и нужные блоки за 10–15 минут.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">02</div>
+          <h3>Концепт дизайна</h3>
+          <p>Показываю первый экран и стиль, согласовываем детали до финальной сборки.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">03</div>
+          <h3>Разработка</h3>
+          <p>Делаю адаптивную вёрстку, подключаю формы, калькуляторы и интерактив.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">04</div>
+          <h3>Запуск на домене</h3>
+          <p>Размещаю сайт, подключаю ваш домен, HTTPS и передаю все доступы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="padding-top: 10px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">Отзывы</div>
+          <h2>Обратная связь от клиентов</h2>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
+          <p>Сюда добавляются реальные отзывы заказчиков после запуска их проектов.</p>
+          <a class="btn btn-ghost" style="padding:10px 18px; font-size:13px;" href="https://t.me/matleikaagentbot?start=review" target="_blank" rel="noopener">Оставить отзыв через бота →</a>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- === ОТЗЫВ 1 === -->
+        <article class="review-card reveal">
+          <div>
+            <div class="review-top">
+              <div class="review-stars">★★★★★</div>
+              <span class="review-tag">Кейс · Колледж БАС</span>
+            </div>
+            <p class="review-text">Разработали 3D-симулятор полётов БАС (AERO DRONE SIM 3D) для Центра практической подготовки БАС самарского колледжа: выбор и раскраска дронов, 30+ трасс, управление с ПК (клавиатура или пульт) и смартфона. Используется на занятиях и для профориентации школьников.</p>
+            <div class="review-links">
+              <a href="https://drone-simulator-smn.ru" target="_blank" rel="noopener">Открыть сайт ↗</a>
+              <a href="https://vk.ru/wall-61949162_32140" target="_blank" rel="noopener">Пост колледжа ВК ↗</a>
+            </div>
+          </div>
+          <div class="review-author">
+            <div class="review-ava">БАС</div>
+            <div>
+              <strong>ГБПОУ «СТАПМ им. Д.И. Козлова»</strong>
+              <span>Центр практической подготовки БАС · Самара</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- === ОТЗЫВ 2 === -->
+        <article class="review-card reveal">
+          <div>
+            <div class="review-top">
+              <div class="review-stars">★★★★★</div>
+              <span class="review-tag">Лендинг + бот · Дизайн-студия</span>
+            </div>
+            <p class="review-text">«Заказали сайт с интерактивным калькулятором ремонта и интеграцией в Telegram-бота. Сделали всё за несколько дней под ключ: теперь клиенты сами прикидывают бюджет на сайте, а заявки с расчётом и контактом моментально прилетают в Telegram.»</p>
+          </div>
+          <div class="review-author">
+            <div class="review-ava">АК</div>
+            <div>
+              <strong>Артём К.</strong>
+              <span>Основатель студии дизайна интерьеров</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 10px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">FAQ</div>
+          <h2>Частые вопросы</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">Сколько времени занимает разработка сайта? <span>+</span></button>
+          <div class="faq-a">Обычно от 3 до 7 дней в зависимости от объёма и интерактива. Простой лендинг для рекламы можно запустить за 2–3 дня.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Нужно ли мне самому разбираться в домене и хостинге? <span>+</span></button>
+          <div class="faq-a">Нет, я помогу выбрать и зарегистрировать домен на ваше имя, настрою хостинг и подключу защищённый HTTPS.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Можно ли потом добавить онлайн-запись и оплату? <span>+</span></button>
+          <div class="faq-a">Да, сайт легко расширяется: можно подключить базу данных для занятых слотов, ЮKassa / Т-Банк или встроить готовый виджет YCLIENTS / DIKIDI.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top: 10px;">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div>
+          <h2>Готовы запустить свой сайт?</h2>
+          <p>Напишите мне в Telegram — обсудим вашу задачу, подберём формат и назовём точные сроки и бюджет.</p>
+        </div>
+        <a class="btn btn-tg" style="padding:16px 30px; font-size:15px;" href="https://t.me/matleikaagentbot" target="_blank" rel="noopener">Написать боту (@matleikaagentbot)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 Разработка сайтов под ключ и Telegram-ботов</div>
+      <div>Telegram-бот: <a href="https://t.me/matleikaagentbot" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600;">@matleikaagentbot</a></div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="previewModal" onclick="if(event.target===this) closePreview()">
+    <div class="preview-modal">
+      <div class="preview-bar">
+        <strong id="previewTitle">Предпросмотр сайта</strong>
+        <div class="vp-switch">
+          <button class="vp-btn active" id="vpDesktop" onclick="setViewport('desktop')">ПК</button>
+          <button class="vp-btn" id="vpMobile" onclick="setViewport('mobile')">Телефон</button>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a id="previewOpenTab" href="#" target="_blank" class="btn btn-primary" style="padding:8px 14px; font-size:12.5px;">Открыть ↗</a>
+          <button class="btn btn-ghost" style="padding:8px 14px; font-size:12.5px;" onclick="closePreview()">Закрыть</button>
+        </div>
+      </div>
+      <div class="frame-stage">
+        <iframe id="previewFrame" class="preview-frame" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stages = [
+      { url: 'atelier-loft.ru', file: 'event-loft.html', img: 'assets/event-loft-hero.jpg', cat: 'Аренда и ивенты', title: 'ATELIER LOFT' },
+      { url: 'nordic-dental.ru', file: 'dental-clinic.html', img: 'assets/dental-hero.jpg', cat: 'Стоматология', title: 'NORDIC DENTAL' },
+      { url: 'eclat-clinic.ru', file: 'cosmetology.html', img: 'assets/cosmetology-hero.jpg', cat: 'Косметология', title: 'ÉCLAT CLINIC' }
+    ];
+    let activeStage = 0;
+
+    function switchStage(idx, btn) {
+      activeStage = idx;
+      const s = stages[idx];
+      document.querySelectorAll('.stage-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('stageUrl').textContent = s.url;
+      document.getElementById('stageImg').src = s.img;
+      document.getElementById('stageCat').textContent = s.cat;
+      document.getElementById('stageTitle').textContent = s.title;
+    }
+
+    function openCurrentStage() {
+      const s = stages[activeStage];
+      openPreview(s.file, s.title + ' — ' + s.cat);
+    }
+
+    function openPreview(url, title) {
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewOpenTab').href = url;
+      document.getElementById('previewFrame').src = url;
+      setViewport('desktop');
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+      document.getElementById('previewFrame').src = 'about:blank';
+    }
+
+    function setViewport(mode) {
+      const frame = document.getElementById('previewFrame');
+      document.getElementById('vpDesktop').classList.toggle('active', mode === 'desktop');
+      document.getElementById('vpMobile').classList.toggle('active', mode === 'mobile');
+      frame.classList.toggle('mobile', mode === 'mobile');
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    // Если подключён Cloudflare Worker (из инструкции tg-bot-worker/README.md),
+    // вставьте его URL сюда (например: 'https://my-bot.workers.dev/lead') — тогда на сайте появится прямая форма заявки.
+    const BOT_WORKER_URL = 'https://matleika-bot.matleika.workers.dev/lead';
+    const BOT_USERNAME = 'matleikaagentbot';
+
+    // Interactive Pricing Calculator
+    const calcState = {
+      serviceId: 'ads',
+      serviceName: 'Сайт для рекламы и услуг',
+      serviceBase: 3000,
+      hostingId: 'min',
+      hostingName: 'Минимальный хостинг',
+      hostingRate: 300,
+      months: 6,
+      domainId: 'ru',
+      domainName: 'Домен .ru / .рф',
+      domainPrice: 490
+    };
+
+    function selectService(id, name, base, cardEl) {
+      calcState.serviceId = id;
+      calcState.serviceName = name;
+      calcState.serviceBase = base;
+      document.querySelectorAll('.price-card').forEach(c => {
+        c.classList.remove('selected');
+        const ind = c.querySelector('.select-indicator');
+        if (ind) ind.textContent = 'Выбрать этот формат';
+      });
+      cardEl.classList.add('selected');
+      const activeInd = cardEl.querySelector('.select-indicator');
+      if (activeInd) activeInd.textContent = '✓ Выбрано для расчёта';
+      updateCalc();
+    }
+
+    function selectHosting(id, name, rate, btn) {
+      calcState.hostingId = id;
+      calcState.hostingName = name;
+      calcState.hostingRate = rate;
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalc();
+    }
+
+    function setMonths(val) {
+      calcState.months = Number(val);
+      document.getElementById('monthsRange').value = calcState.months;
+      document.querySelectorAll('.qm-btn').forEach(b => {
+        const m = b.textContent.includes('год') ? 12 : parseInt(b.textContent, 10);
+        b.classList.toggle('active', m === calcState.months);
+      });
+      updateCalc();
+    }
+
+    function selectDomain(name, price, btn) {
+      calcState.domainName = name;
+      calcState.domainPrice = price;
+      calcState.domainId = price === 490 ? 'ru' : (price === 1600 ? 'com' : 'prem');
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalc();
+    }
+
+    let lastCalcMsg = '';
+    let lastGrandTotal = 5290;
+
+    function updateCalc() {
+      const hostingCost = calcState.hostingRate * calcState.months;
+      const workTotal = calcState.serviceBase;
+      const grandTotal = workTotal + hostingCost + calcState.domainPrice;
+      lastGrandTotal = grandTotal;
+
+      const mLabel = calcState.months === 12 ? '12 мес. (год)' : calcState.months + ' мес.';
+      document.getElementById('hostingLabel').textContent = `${calcState.hostingName} · ${mLabel}`;
+      document.getElementById('domainLabel').textContent = `${calcState.domainName} — ${calcState.domainPrice.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('calcTotal').textContent = grandTotal.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('calcSelectedTitle').textContent = 'Формат: ' + calcState.serviceName;
+
+      const rows = [
+        `<li class="highlight"><span>Работа разработчика</span><strong>${workTotal.toLocaleString('ru-RU')} ₽</strong></li>`,
+        `<li><span>Хостинг (${mLabel})</span><strong>${hostingCost.toLocaleString('ru-RU')} ₽</strong></li>`,
+        `<li><span>Адрес сайта (${calcState.domainName})</span><strong>${calcState.domainPrice.toLocaleString('ru-RU')} ₽</strong></li>`
+      ];
+      document.getElementById('calcBreakdown').innerHTML = rows.join('');
+
+      lastCalcMsg = [
+        'Здравствуйте! Посчитал проект на вашем сайте:',
+        `• Формат: ${calcState.serviceName} (${workTotal.toLocaleString('ru-RU')} ₽)`,
+        `• Хостинг: ${calcState.hostingName} на ${mLabel} (${hostingCost.toLocaleString('ru-RU')} ₽)`,
+        `• Домен: ${calcState.domainName} (${calcState.domainPrice.toLocaleString('ru-RU')} ₽)`,
+        `Итого ориентировочно: ${grandTotal.toLocaleString('ru-RU')} ₽`
+      ].join('\n');
+
+      const startPayload = `${calcState.serviceId}_${calcState.hostingId}_${calcState.months}_${calcState.domainId}`;
+      document.getElementById('calcTgLink').href = `https://t.me/${BOT_USERNAME}?start=${startPayload}`;
+      document.getElementById('calcTgAppLink').href = `tg://resolve?domain=${BOT_USERNAME}&start=${startPayload}`;
+    }
+
+    if (BOT_WORKER_URL) {
+      document.getElementById('directOrderForm').classList.add('enabled');
+    }
+
+    async function submitDirectOrder(e) {
+      e.preventDefault();
+      if (!BOT_WORKER_URL) return;
+      const btn = document.getElementById('leadSubmitBtn');
+      const status = document.getElementById('leadStatus');
+      btn.disabled = true;
+      btn.textContent = 'Отправка...';
+      status.style.display = 'none';
+      try {
+        const res = await fetch(BOT_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('leadName').value.trim(),
+            contact: document.getElementById('leadContact').value.trim(),
+            serviceName: calcState.serviceName,
+            hostingName: calcState.hostingName,
+            months: calcState.months,
+            domainName: calcState.domainName,
+            total: lastGrandTotal,
+            text: lastCalcMsg
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        status.textContent = '✓ Заявка отправлена боту! Скоро напишу вам.';
+        status.style.color = 'var(--accent)';
+        status.style.display = 'block';
+        e.target.reset();
+      } catch (err) {
+        status.textContent = 'Не удалось отправить форму. Нажмите «Отправить расчёт в бота» выше.';
+        status.style.color = '#F87171';
+        status.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Отправить заявку прямо с сайта';
+      }
+    }
+
+    function copyCalcText() {
+      const btn = document.getElementById('copyCalcBtn');
+      const done = () => {
+        btn.textContent = '✓ Скопировано!';
+        setTimeout(() => { btn.textContent = 'Скопировать расчёт'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastCalcMsg).then(done).catch(() => fallbackCopy(done));
+      } else {
+        fallbackCopy(done);
+      }
+    }
+
+    function fallbackCopy(onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = lastCalcMsg;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onDone();
+    }
+
+    updateCalc();
+
+    // Subtle scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
